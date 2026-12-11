@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Unifilari ATS</title>
-    <link rel="stylesheet" href="styles.css?v=20261211-2" />
+    <link rel="stylesheet" href="styles.css?v=20261211-3" />
   </head>
   <body>
     <header class="topbar">
@@ -154,8 +154,14 @@
         </div>
       </section>
 
-      <aside class="inspector no-print" id="inspector" hidden>
-        <div class="inspector-heading"><h2 id="inspector-title">Proprietà</h2><div class="inspector-actions"><button id="delete-selected" title="Elimina elemento">Elimina</button><button type="button" id="close-inspector" aria-label="Chiudi proprietà" title="Chiudi">×</button></div></div>
+      <aside class="inspector no-print" id="inspector" aria-label="Proprietà">
+        <div class="inspector-heading">
+          <h2 id="inspector-title">Proprietà</h2>
+          <div class="inspector-actions" id="inspector-actions" hidden>
+            <button type="button" id="delete-selected" title="Elimina elemento">Elimina</button>
+            <button type="button" id="clear-selection" aria-label="Deseleziona" title="Deseleziona">×</button>
+          </div>
+        </div>
         <form id="property-form"></form>
       </aside>
     </main>
@@ -342,6 +348,6 @@
     </dialog>
     <script src="core.js?v=20261117-1"></script>
     <script src="viewport.js?v=20261117-1"></script>
-    <script src="app.js?v=20261211-2"></script>
+    <script src="app.js?v=20261211-3"></script>
   </body>
 </html>

@@ -231,7 +231,7 @@ test('un gesto interrotto non crea collegamenti al rilascio', async ({ page }) =
   await expect(page.locator('#diagram > path.connector')).toHaveCount(0);
   // Una nuova interazione deve funzionare dopo la cancellazione del gesto.
   await page.locator('.node[data-id="load"]').click();
-  await expect(page.locator('#inspector')).toBeVisible();
+  await expect(page.locator('#inspector-title')).toHaveText('Luce R');
 });
 
 function socapexProject(previouslyMisassigned = false) {
@@ -332,21 +332,34 @@ test('ditta e sottotitolo vuoti, con rubrica richiamata solo su scelta', async (
   await expect(page.locator('#company-book option')).toHaveCount(2);
 });
 
-test('cartiglio completo e proprietà affiancate o sotto al foglio', async ({ page }) => {
+test('cartiglio completo e pannello proprietà sempre aperto', async ({ page }) => {
   const project = sampleProject();
   Object.assign(project.meta, { companyAddress: 'Via Vittorio Emanuele III\n12036 Revello CN', companyVat: '00123456789' });
   await openProject(page, project);
   for (const width of [1218, 897, 390]) {
     await page.setViewportSize({ width, height: 768 });
+    const panel = page.locator('#inspector');
+    const form = page.locator('#property-form');
+    await expect(panel).toBeVisible();
+    await expect(form).toBeEmpty();
+    const emptyWorkspace = await page.locator('.workspace').boundingBox();
+    const emptyInspector = await panel.boundingBox();
     await page.locator('.node[data-id="load"]').focus();
     await page.keyboard.press('Enter');
-    const workspace = await page.locator('.workspace').boundingBox(), inspector = await page.locator('#inspector').boundingBox();
+    await expect(form.locator('[name="title"]')).toHaveValue('Luce R');
+    const workspace = await page.locator('.workspace').boundingBox(), inspector = await panel.boundingBox();
+    expect(workspace).toEqual(emptyWorkspace);
+    expect(inspector).toEqual(emptyInspector);
     expect(inspector.x >= workspace.x + workspace.width - 1 || inspector.y >= workspace.y + workspace.height - 1).toBe(true);
     const fits = await page.locator('#drawing-sheet .title-block > div').evaluateAll((cells) => cells.every((cell) => cell.scrollHeight <= cell.clientHeight + 1 && cell.scrollWidth <= cell.clientWidth + 1));
     expect(fits).toBe(true);
     const footer = await page.locator('#drawing-sheet .title-block').boundingBox(), sheet = await page.locator('#drawing-sheet').boundingBox();
     expect(footer.y + footer.height).toBeLessThanOrEqual(sheet.y + sheet.height);
-    await page.locator('#close-inspector').click();
+    await page.getByRole('button', { name: 'Deseleziona' }).click();
+    await expect(panel).toBeVisible();
+    await expect(page.locator('#inspector-title')).toHaveText('Proprietà');
+    await expect(form).toBeEmpty();
+    await expect(page.locator('#delete-selected')).toBeHidden();
   }
 });
 

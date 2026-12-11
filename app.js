@@ -749,12 +749,15 @@ function requestRender() {
   renderFrame = requestAnimationFrame(() => { renderFrame = null; render(); });
 }
 function renderInspector() {
-  const inspector = $('#inspector'), form = $('#property-form'), node = nodeById(state.selected), link = linkById(state.selectedLink);
-  const selected = node || link;
-  inspector.hidden = !selected;
-  $('.app-shell').classList.toggle('has-inspector', Boolean(selected));
-  if (!selected) { form.replaceChildren(); return; }
-  $('#inspector-title').textContent = link ? (link.socapexGroup ? 'Collegamento Socapex' : 'Collegamento') : state.selectedIds.length > 1 ? `${state.selectedIds.length} elementi` : node.title || 'Proprietà';
+  const form = $('#property-form'), node = nodeById(state.selected), link = linkById(state.selectedLink);
+  const title = $('#inspector-title');
+  $('#inspector-actions').hidden = !node && !link;
+  if (!node && !link) {
+    title.textContent = 'Proprietà';
+    form.replaceChildren();
+    return;
+  }
+  title.textContent = link ? (link.socapexGroup ? 'Collegamento Socapex' : 'Collegamento') : state.selectedIds.length > 1 ? `${state.selectedIds.length} elementi` : node.title || 'Proprietà';
   if (link) {
     const from = nodeById(link.from), to = nodeById(link.to), reference = isReferenceLink(link);
     if (link.socapexGroup) {
@@ -2135,7 +2138,13 @@ function bind() {
       if (opening) { group.classList.add('open'); button.setAttribute('aria-expanded', 'true'); }
     });
   });
-  $('#close-inspector').onclick = () => { state.selected = null; state.selectedIds = []; state.selectedLink = null; render(); };
+  $('#clear-selection').onclick = () => {
+    state.selected = null;
+    state.selectedIds = [];
+    state.selectedLink = null;
+    render();
+    $('#sheet-wrapper').focus({ preventScroll: true });
+  };
   document.addEventListener('keydown', (event) => {
     if (document.querySelector('dialog[open]')) return;
     const editable = ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName) || event.target.isContentEditable;

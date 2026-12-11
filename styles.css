@@ -140,7 +140,7 @@ label input, label select {
   flex: 1;
   position: relative;
   min-height: 0;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 210px minmax(0, 1fr) 280px;
 }
 
 .sidebar {
@@ -970,10 +970,6 @@ label input, label select {
 
 
 
-.app-shell.has-inspector {
-  grid-template-columns: 210px minmax(0, 1fr) 280px;
-}
-
 #sheet-wrapper {
   overflow-x: auto;
   padding-bottom: 8px;
@@ -1025,8 +1021,7 @@ label input, label select {
   border-color: #e7b1b1;
 }
 
-.inspector-heading #close-inspector {
-  min-width: 29px;
+.inspector-heading #clear-selection {
   color: #536176;
   border: 1px solid #cbd3df;
   border-radius: 5px;
@@ -1512,23 +1507,19 @@ svg .node:focus-visible rect {
   }
   .app-shell {
     grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) min(320px, calc(var(--viewport-height) * .32));
   }
-  .app-shell.has-inspector {
-    grid-template-columns: 190px minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
-  .has-inspector > .sidebar {
+  .app-shell > .sidebar {
     grid-column: 1;
     grid-row: 1 / 3;
   }
-  .has-inspector > .workspace {
+  .app-shell > .workspace {
     grid-column: 2;
     grid-row: 1;
   }
-  .has-inspector > .inspector {
+  .app-shell > .inspector {
     grid-column: 2;
     grid-row: 2;
-    max-height: calc(var(--viewport-height) * .38);
     border-top: 1px solid #cbd3df;
   }
   .workspace {
@@ -1561,11 +1552,10 @@ svg .node:focus-visible rect {
   .compact-action {
     display: none;
   }
-  .app-shell,
-  .app-shell.has-inspector {
+  .app-shell {
     grid-template-columns: clamp(112px, 30vw, 170px) minmax(0, 1fr);
   }
-  .has-inspector > .inspector {
+  .app-shell > .inspector {
     border-left: 0;
   }
   .workspace-toolbar {
@@ -1637,7 +1627,7 @@ svg .node:focus-visible rect {
   .no-print, .topbar, #sheet-wrapper > #drawing-sheet, .link-handle, .route-handle, .connector-hit {
     display: none !important;
   }
-  .app-shell, .app-shell.has-inspector {
+  .app-shell {
     display: block;
     height: auto;
   }
@@ -1969,8 +1959,8 @@ dialog .help { font-size: 13px; margin-bottom: 14px; }
 }
 @media (max-width: 1050px) {
   .workspace { padding: 12px; }
-  .has-inspector > .inspector #property-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; align-items: start; }
-  .has-inspector > .inspector #property-form > .field-help, .has-inspector > .inspector #property-form > .read-only, .has-inspector > .inspector #property-form > fieldset, .has-inspector > .inspector #property-form > .route-editor, .has-inspector > .inspector #property-form > .socket-summary { grid-column: 1 / -1; }
+  #property-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; align-items: start; }
+  #property-form > .field-help, #property-form > .read-only, #property-form > fieldset, #property-form > .route-editor, #property-form > .socket-summary { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .topbar { padding: 8px 10px; }
@@ -1999,7 +1989,7 @@ dialog .help { font-size: 13px; margin-bottom: 14px; }
   .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .issue-card { align-items: stretch; flex-direction: column; }
   .issue-card .button { width: 100%; }
-  .has-inspector > .inspector #property-form { display: block; }
+  #property-form { display: block; }
 }
 @media (max-width: 480px) {
   .catalog-filters, .page-cards { grid-template-columns: 1fr; }
@@ -2020,7 +2010,6 @@ dialog .help { font-size: 13px; margin-bottom: 14px; }
 @media print { dialog { display: none !important; } }
 
 dialog .temporary-port button, .bulk-selection-actions button, .inspector .route-editor .button { min-height: 44px; font-size: 14px; }
-.inspector-heading #close-inspector { min-width: 44px; }
 
 .sidebar .button-grid button { min-height: 44px; }
 dialog button { padding: 8px 12px; border: 1px solid #c5d1e0; border-radius: 8px; background: #fff; color: #263b57; }

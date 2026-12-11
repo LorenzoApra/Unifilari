@@ -98,7 +98,7 @@ La pagina corrente si seleziona dalla barra sopra il disegno. Le pagine possono 
 
 Una pagina contiene al massimo 18 utenze disposte automaticamente senza sovrapposizioni. Se un’aggiunta o un’importazione supera questo limite, vengono create nuove pagine. Quando necessario, il quadro di origine viene richiamato automaticamente sulla nuova pagina mantenendo condivisa la disponibilità fisica delle prese.
 
-La barra degli strumenti resta fissa a sinistra e scorre verticalmente. Le Proprietà occupano una colonna dedicata su desktop e una zona sotto il disegno su tablet e mobile. L’area del disegno può scorrere orizzontalmente. Il cartiglio si espande per contenere indirizzo e partita IVA.
+La barra degli strumenti resta fissa a sinistra e scorre verticalmente. Il pannello Proprietà occupa sempre una colonna a destra su desktop e una zona sotto il disegno su tablet e mobile. Si svuota quando togli la selezione. L’area del disegno può scorrere orizzontalmente. Il cartiglio si espande per contenere indirizzo e partita IVA.
 
 In **Disponi**, i comandi **Spazia in verticale** e **Spazia in orizzontale** rendono uguali gli spazi fra gli elementi selezionati, anche se hanno altezze diverse. Se non ci sono elementi selezionati, si applicano alle utenze della pagina. Servono almeno tre elementi.
 
