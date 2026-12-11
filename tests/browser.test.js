@@ -4,6 +4,7 @@ const { test, expect } = require('@playwright/test');
 const { readFile } = require('node:fs/promises');
 const { resolve } = require('node:path');
 const { pathToFileURL } = require('node:url');
+const { buildLocal } = require('../scripts/build-local');
 
 function sampleProject(name = 'Prova browser') {
   return {
@@ -154,6 +155,33 @@ test('apertura locale e creazione con randomUUID non disponibile', async ({ page
   await page.goto(pathToFileURL(resolve(__dirname, '../index.html')).href);
   await createProject(page);
   await page.locator('#add-supply').click();
+  await expect(page.locator('#diagram .node.supply')).toHaveCount(1);
+});
+
+test('edizione portatile offline, salvataggio e riapertura del JSON', async ({ page, context }, testInfo) => {
+  const file = buildLocal(testInfo.outputPath('Unifilari-Locale.html'));
+  await context.setOffline(true);
+  await page.goto(pathToFileURL(file).href);
+  await expect(page).toHaveTitle('Unifilari Locale');
+  await page.locator('#welcome-new-project').click();
+  await expect(page.locator('#search-project-location')).toHaveCount(0);
+  await page.locator('#project-event-name').fill('Progetto offline');
+  await page.locator('#project-location-street').fill('Via Roma 1');
+  await page.locator('#confirm-project').click();
+  await page.locator('#add-supply').click();
+  await expect(page.locator('#diagram .node.supply')).toHaveCount(1);
+
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#save-project').click();
+  const download = await downloadPromise;
+  const data = await readFile(await download.path());
+  expect(JSON.parse(data).meta.locationStreet).toBe('Via Roma 1');
+
+  await page.reload();
+  await page.locator('#welcome-open-project').setInputFiles({
+    name: download.suggestedFilename(), mimeType: 'application/json', buffer: data,
+  });
+  await expect(page.locator('#project-name')).toHaveText('Progetto offline');
   await expect(page.locator('#diagram .node.supply')).toHaveCount(1);
 });
 

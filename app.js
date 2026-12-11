@@ -52,7 +52,14 @@ const AUTOSAVE_KEY = 'unifilari.autosave.v6';
 const COMPANY_BOOK_KEY = 'unifilari.companies.v1';
 const HISTORY_LIMIT = 80;
 const MAX_LOADS_PER_PAGE = 18;
-let state = { version: Core.SCHEMA_VERSION, meta: { name: '', location: '', locationStreet: '', locationPostcode: '', locationCity: '', locationProvince: '', type: 'Allestimento Luci', revision: '1.0', company: '', companyAddress: '', companyVat: '' }, pages: [1], currentPage: 1, selected: null, selectedIds: [], selectedLink: null, nodes: [], links: [] };
+const DEFAULT_PROJECT_META = {
+  name: '', location: '', locationStreet: '', locationPostcode: '', locationCity: '', locationProvince: '',
+  type: 'Allestimento Luci', revision: '1.0', company: '', companyAddress: '', companyVat: '',
+};
+let state = {
+  version: Core.SCHEMA_VERSION, meta: { ...DEFAULT_PROJECT_META }, pages: [1], currentPage: 1,
+  selected: null, selectedIds: [], selectedLink: null, nodes: [], links: [],
+};
 let temporaryPorts = [{ type: 'cee16mono', quantity: 1 }];
 let editingTemporaryPanelId = null;
 let pendingLinkReferences = [];
@@ -1222,11 +1229,16 @@ function removeCompanyFromBook() {
   } catch { $('#company-book-status').textContent = 'Impossibile aggiornare la rubrica in questo browser.'; }
 }
 function resetProjectLocationSearch() {
-  projectLocationController?.abort(); projectLocationController = null; projectLocationResults = [];
-  const search = $('#project-location-search'), results = $('#project-location-results'), status = $('#project-location-search-status');
-  if (search) search.value = '';
-  if (results) { results.innerHTML = ''; results.hidden = true; }
-  if (status) status.textContent = '';
+  const search = $('#project-location-search');
+  if (!search) return;
+  projectLocationController?.abort();
+  projectLocationController = null;
+  projectLocationResults = [];
+  search.value = '';
+  const results = $('#project-location-results');
+  results.replaceChildren();
+  results.hidden = true;
+  $('#project-location-search-status').textContent = '';
   $('#search-project-location').disabled = false;
 }
 function normalizeProvince(value) {
@@ -1287,6 +1299,20 @@ function selectProjectLocation(index) {
   $('#project-location-results').hidden = true;
   $('#project-location-search-status').textContent = 'Indirizzo selezionato. Puoi correggere manualmente i campi prima di salvare.';
 }
+function bindProjectLocationSearch() {
+  const search = $('#project-location-search');
+  if (!search) return;
+  $('#search-project-location').onclick = searchProjectLocation;
+  search.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    searchProjectLocation();
+  });
+  $('#project-location-results').onclick = (event) => {
+    const button = event.target.closest('[data-location-index]');
+    if (button) selectProjectLocation(Number(button.dataset.locationIndex));
+  };
+}
 function projectMetaFromForm() {
   const locationStreet = $('#project-location-street').value.trim();
   const locationPostcode = $('#project-location-postcode').value.trim();
@@ -1321,10 +1347,7 @@ function fillProjectForm(meta) {
 function openProjectDialog(mode = 'edit') {
   projectDialogMode = mode;
   const creating = mode === 'new';
-  const defaults = creating
-    ? { name: '', location: '', locationStreet: '', locationPostcode: '', locationCity: '', locationProvince: '', type: 'Allestimento Luci', revision: '1.0', company: '', companyAddress: '', companyVat: '' }
-    : state.meta;
-  fillProjectForm(defaults);
+  fillProjectForm(creating ? DEFAULT_PROJECT_META : state.meta);
   $('#project-dialog-title').textContent = creating ? 'Nuovo progetto' : 'Proprietà progetto';
   $('#confirm-project').textContent = creating ? 'Crea progetto' : 'Salva modifiche';
   $('#project-dialog').showModal();
@@ -1930,9 +1953,7 @@ function bind() {
   $('#edit-project').onclick = () => openProjectDialog('edit');
   $('#project-dialog-form').addEventListener('submit', (event) => { event.preventDefault(); confirmProjectProperties(); });
   $('#cancel-project').onclick = () => $('#project-dialog').close();
-  $('#search-project-location').onclick = searchProjectLocation;
-  $('#project-location-search').addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); searchProjectLocation(); } });
-  $('#project-location-results').onclick = (event) => { const button = event.target.closest('[data-location-index]'); if (button) selectProjectLocation(Number(button.dataset.locationIndex)); };
+  bindProjectLocationSearch();
 
   $('#add-supply').onclick = () => addNode('supply');
   $('#reuse-supply').onclick = openSupplyReferenceDialog;

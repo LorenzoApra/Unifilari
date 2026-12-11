@@ -4,19 +4,29 @@ Applicazione web statica per creare schemi unifilari di distribuzione elettrica 
 
 Progetti, calcoli, importazioni ed esportazioni vengono gestiti nel browser. La ricerca facoltativa degli indirizzi invia il testo cercato al servizio Photon; tutti i campi possono essere compilati anche senza connessione. Include libreria quadri, controllo delle compatibilità, gestione delle prese, import Capture, Socapex, riferimenti multipagina, autosalvataggio ed esportazione PDF.
 
-## Avvio
+## Versione web
 
-È possibile aprire direttamente `index.html` con un browser moderno.
-
-Per lo sviluppo è consigliato un server locale:
+L'editor web parte da `index.html` e include la ricerca facoltativa degli indirizzi tramite Photon. Per provare la stessa versione in sviluppo, avviare un server nella cartella del repository:
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
 Aprire quindi `http://127.0.0.1:4173`.
 
-L’app non richiede dipendenze JavaScript da installare o un processo di compilazione. Node.js 20 o successivo serve soltanto per lo sviluppo e i test; Python 3 serve per il server locale.
+Python 3 serve per il server di sviluppo. I file web possono essere pubblicati direttamente dalla radice del repository con GitHub Pages.
+
+## Versione locale
+
+Generare il file portatile con Node.js 20 o successivo:
+
+```bash
+npm run build:local
+```
+
+Aprire `dist/Unifilari-Locale.html` con un browser. È possibile spostare o copiare il solo file HTML e usarlo offline, senza installazioni o server. L'indirizzo si compila a mano. Il formato JSON dei progetti è condiviso con la versione web.
+
+L'autosalvataggio e la rubrica dipendono dal browser e dal percorso del file. Esportare i progetti in JSON prima di spostare il file HTML o cambiare browser.
 
 ## Browser
 
@@ -144,7 +154,7 @@ npm run test:browser:install
 npm run test:browser
 ```
 
-La suite avvia un server locale e verifica creazione, collegamenti, download JSON, recupero, import Capture, apertura come file locale, trascinamento, tastiera e layout mobile in Firefox e WebKit. Verifica anche le dimensioni e il ciclo di vita delle pagine di stampa simulando la finestra di stampa; il salvataggio PDF della finestra nativa resta una verifica manuale.
+La suite verifica l'editor web con un server locale e prova anche l'edizione portatile con la rete disattivata. Copre creazione, collegamenti, download JSON, recupero, import Capture, trascinamento, tastiera e layout mobile in Firefox e WebKit. Verifica anche le dimensioni e il ciclo di vita delle pagine di stampa simulando la finestra di stampa. Il salvataggio PDF dalla finestra nativa si verifica manualmente.
 
 ## Struttura
 
@@ -153,19 +163,12 @@ La suite avvia un server locale e verifica creazione, collegamenti, download JSO
 - `viewport.js`: zoom, adattamento e spostamento della vista del foglio;
 - `index.html`: struttura dell’interfaccia;
 - `styles.css`: layout a schermo, responsive e stampa;
+- `scripts/build-local.js`: genera l'HTML portatile dagli stessi sorgenti web;
 - `tests/`: test automatici del dominio e dell’interfaccia;
 - `playwright.config.js`: test dell’interfaccia in Firefox e WebKit;
 - `examples/`: file di importazione di esempio.
 
-La revisione e le proposte per l’interfaccia sono in [`docs/REVISIONE.md`](docs/REVISIONE.md).
-
-## Pubblicazione
-
-Il progetto è composto soltanto da file statici e può essere pubblicato direttamente con GitHub Pages. Prima della pubblicazione eseguire:
-
-```bash
-npm run check
-```
+Sono disponibili il [manuale utente in PDF](docs/Unifilari-manuale-utente.pdf) e il [resoconto della revisione](docs/REVISIONE.md).
 
 ## Licenza
 
