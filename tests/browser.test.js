@@ -191,11 +191,11 @@ test('barra strumenti e finestre accessibili su schermi piccoli', async ({ page 
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await expect(page.locator('#print-project')).toBeInViewport();
-    if (width < 760) {
-      await page.locator('#toggle-sidebar').click();
-      await expect(page.locator('#add-supply')).toBeInViewport();
-      await page.locator('#toggle-sidebar').click();
-    }
+    await expect(page.locator('#add-supply')).toBeInViewport();
+    const sidebar = await page.locator('#sidebar').boundingBox();
+    const workspace = await page.locator('.workspace').boundingBox();
+    expect(sidebar.x).toBe(0);
+    expect(sidebar.x + sidebar.width).toBeLessThanOrEqual(workspace.x);
     await page.locator('#edit-project').click();
     const dialog = await page.locator('#project-dialog').boundingBox();
     expect(dialog.x).toBeGreaterThanOrEqual(0);
@@ -549,12 +549,10 @@ test('comandi leggibili e aree di tocco di almeno 44 pixel', async ({ page }) =>
     expect(styles.height).toBeGreaterThanOrEqual(44);
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.locator('#toggle-sidebar').click();
-  await expect(page.locator('#sidebar')).not.toHaveAttribute('inert', '');
-  await page.locator('#toggle-sidebar').click();
-  await expect(page.locator('#sidebar')).toHaveAttribute('inert', '');
   await page.locator('#fit-sheet').click();
   await expect(page.locator('#zoom-level')).toHaveValue('fit');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#add-supply')).toBeInViewport();
 });
 
 test('descrizione del collegamento trascinabile con adattamento e proprietà aperte', async ({ page }) => {

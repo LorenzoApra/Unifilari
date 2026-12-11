@@ -144,6 +144,7 @@ label input, label select {
 }
 
 .sidebar {
+  min-height: 0;
   overflow-y: auto;
   padding: 10px;
   border-right: 1px solid #dde1e8;
@@ -1456,19 +1457,6 @@ dialog menu {
   font-size: 11px;
 }
 
-.mobile-only {
-  display: none;
-}
-
-.icon-button {
-  width: auto;
-  border: 1px solid #ffffff55;
-  border-radius: 5px;
-  padding: 6px 9px;
-  color: white;
-  background: transparent;
-}
-
 .save-state {
   padding-left: 10px;
   border-left: 1px solid #ffffff35;
@@ -1549,9 +1537,6 @@ svg .node:focus-visible rect {
 }
 
 @media (max-width: 760px) {
-  .mobile-only {
-    display: inline-block;
-  }
   .topbar {
     flex-wrap: wrap;
     gap: 9px;
@@ -1576,41 +1561,12 @@ svg .node:focus-visible rect {
   .compact-action {
     display: none;
   }
-  .app-shell {
-    display: block;
-  }
-  .sidebar {
-    position: absolute;
-    z-index: 35;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(280px, 88vw);
-    box-shadow: 8px 0 24px #14233c33;
-    transform: translateX(-105%);
-    transition: transform .2s ease;
-  }
-  .sidebar.open {
-    transform: translateX(0);
-  }
+  .app-shell,
   .app-shell.has-inspector {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .has-inspector > .workspace {
-    grid-column: 1;
-    height: auto;
+    grid-template-columns: clamp(112px, 30vw, 170px) minmax(0, 1fr);
   }
   .has-inspector > .inspector {
-    grid-column: 1;
     border-left: 0;
-  }
-  .has-inspector > .sidebar {
-    grid-column: 1;
-  }
-  .workspace {
-    height: 100%;
-    padding: 10px;
   }
   .workspace-toolbar {
     align-items: flex-start;
@@ -1741,7 +1697,7 @@ svg .node, svg .link, svg .link-handle {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sidebar, .sidebar-chevron, .phase-meter span {
+  .sidebar-chevron, .phase-meter span {
     transition: none;
   }
 }
@@ -1792,7 +1748,7 @@ svg .node, svg .link, svg .link-handle {
 }
 .topbar { flex-wrap: wrap; gap: 12px; padding: 10px 16px; }
 .top-actions { min-width: 0; flex-shrink: 1; flex-wrap: wrap; gap: 6px; }
-.top-actions .button, .icon-button { min-height: 44px; min-width: 44px; font-size: 14px; }
+.top-actions .button { min-height: 44px; min-width: 44px; font-size: 14px; }
 .button, .sidebar button, .page-buttons button, .page-buttons select, .view-toolbar button, .view-toolbar select, dialog button, dialog input, dialog select, .inspector button, .inspector input, .inspector select {
   min-height: 44px;
   font-size: 14px;
@@ -2020,6 +1976,12 @@ dialog .help { font-size: 13px; margin-bottom: 14px; }
   .topbar { padding: 8px 10px; }
   .top-actions { width: 100%; }
   .top-actions .button { max-width: none; padding: 8px 10px; font-size: 14px; }
+  .sidebar { padding-inline: 5px; overflow-wrap: anywhere; }
+  .sidebar-group-toggle { padding-inline: 5px; }
+  .sidebar .button-grid { grid-template-columns: minmax(0, 1fr); }
+  .sidebar .button-grid button { padding-inline: 6px; }
+  .phase-summary { padding-inline: 6px; }
+  .phase-summary-heading, .phase-values { flex-wrap: wrap; }
   .workspace { padding: 10px; gap: 8px; }
   .workspace-toolbar { display: flex; }
   .page-buttons { justify-content: flex-start; }

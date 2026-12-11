@@ -216,7 +216,6 @@ function renderWorkflowGuide() {
   guide.innerHTML = message ? `<span>${esc(message)}</span><button type="button" class="button" data-start-action="${action}">${label}</button>` : '';
 }
 function runStartAction(action) {
-  closeMobileSidebar();
   if (action === 'supply') addNode('supply');
   if (action === 'panel') openPanelDialog();
   if (action === 'link') showLinkDialog();
@@ -429,10 +428,6 @@ function renamePage(page, value) {
     card.querySelector('[data-page-name]').value = name;
   }
 }
-function closeMobileSidebar() {
-  if (window.matchMedia('(max-width: 760px)').matches) togglePanel($('.sidebar'), $('#toggle-sidebar'), false);
-}
-
 function nodeById(id) { return state.nodes.find((node) => node.id === id); }
 function isReferenceLink(link) { return !!link?.referenceLink; }
 function supplyKey(node) { return node?.supplyKey || node?.id; }
@@ -1872,13 +1867,6 @@ function createPageAfter(page, atEnd = false) {
   state.currentPage = newPage; state.selected = null; state.selectedIds = []; state.selectedLink = null;
   markChanged(atEnd || afterPage === lastPage ? `Pagina ${newPage} aggiunta in fondo.` : `Pagina ${newPage} inserita nel documento.`); render();
 }
-function togglePanel(element, button, open) {
-  element.classList.toggle('open', open);
-  button.setAttribute('aria-expanded', String(open));
-  const concealed = window.matchMedia('(max-width: 760px)').matches && !open;
-  element.inert = concealed;
-  if (concealed) element.setAttribute('aria-hidden', 'true'); else element.removeAttribute('aria-hidden');
-}
 function bind() {
   canvasViewport = window.UnifilariViewport({ container: $('#sheet-wrapper'), stage: $('#sheet-stage'), zoomSelect: $('#zoom-level'), readout: $('#zoom-readout'), panButton: $('#pan-tool'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'), fitButton: $('#fit-sheet') });
   document.addEventListener('click', (event) => {
@@ -2140,11 +2128,6 @@ function bind() {
   $('#undo-action').onclick = undo;
   $('#redo-action').onclick = redo;
 
-  const sidebar = $('.sidebar');
-  const sidebarMedia = window.matchMedia('(max-width: 760px)');
-  const syncSidebar = () => togglePanel(sidebar, $('#toggle-sidebar'), sidebar.classList.contains('open'));
-  sidebarMedia.addEventListener('change', syncSidebar); syncSidebar();
-  $('.workspace').addEventListener('pointerdown', closeMobileSidebar, { capture: true });
   document.querySelectorAll('.sidebar-group-toggle').forEach((button) => {
     button.addEventListener('click', () => {
       const group = button.closest('.sidebar-group'), opening = !group.classList.contains('open');
@@ -2152,13 +2135,12 @@ function bind() {
       if (opening) { group.classList.add('open'); button.setAttribute('aria-expanded', 'true'); }
     });
   });
-  $('#toggle-sidebar').onclick = () => togglePanel(sidebar, $('#toggle-sidebar'), !sidebar.classList.contains('open'));
   $('#close-inspector').onclick = () => { state.selected = null; state.selectedIds = []; state.selectedLink = null; render(); };
   document.addEventListener('keydown', (event) => {
     if (document.querySelector('dialog[open]')) return;
     const editable = ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName) || event.target.isContentEditable;
     if (editable) return;
-    if (event.key === 'Escape') { closeMobileSidebar(); canvasViewport.cancelPan(); state.selected = null; state.selectedIds = []; state.selectedLink = null; render(); }
+    if (event.key === 'Escape') { canvasViewport.cancelPan(); state.selected = null; state.selectedIds = []; state.selectedLink = null; render(); }
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'a' && event.target.closest('#sheet-wrapper')) {
       event.preventDefault(); state.selectedIds = pageNodes().map((node) => node.id); state.selected = state.selectedIds.at(-1) || null; state.selectedLink = null; render();
     }

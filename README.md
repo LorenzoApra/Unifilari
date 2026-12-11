@@ -89,7 +89,7 @@ Scorciatoie:
 - `Canc`/`Backspace`: elimina la selezione;
 - `Maiusc` o `Cmd/Ctrl + clic`: selezione multipla;
 - `Cmd/Ctrl + A` con il focus sul disegno: seleziona tutti gli elementi della pagina;
-- `Esc`: toglie la selezione, disattiva lo spostamento del foglio e chiude gli strumenti su mobile;
+- `Esc`: toglie la selezione e disattiva lo spostamento del foglio;
 - barra spaziatrice + trascinamento: sposta la vista del foglio quando il focus non è su un controllo o un elemento selezionabile.
 
 ## Pagine e layout
@@ -98,7 +98,7 @@ La pagina corrente si seleziona dalla barra sopra il disegno. Le pagine possono 
 
 Una pagina contiene al massimo 18 utenze disposte automaticamente senza sovrapposizioni. Se un’aggiunta o un’importazione supera questo limite, vengono create nuove pagine. Quando necessario, il quadro di origine viene richiamato automaticamente sulla nuova pagina mantenendo condivisa la disponibilità fisica delle prese.
 
-Le Proprietà occupano una colonna dedicata su desktop e una zona sotto il disegno su tablet e mobile, senza sovrapporsi al foglio. Su mobile la barra degli strumenti è richiudibile e l’area del disegno può scorrere orizzontalmente. Il cartiglio si espande per contenere indirizzo e partita IVA.
+La barra degli strumenti resta fissa a sinistra e scorre verticalmente. Le Proprietà occupano una colonna dedicata su desktop e una zona sotto il disegno su tablet e mobile. L’area del disegno può scorrere orizzontalmente. Il cartiglio si espande per contenere indirizzo e partita IVA.
 
 In **Disponi**, i comandi **Spazia in verticale** e **Spazia in orizzontale** rendono uguali gli spazi fra gli elementi selezionati, anche se hanno altezze diverse. Se non ci sono elementi selezionati, si applicano alle utenze della pagina. Servono almeno tre elementi.
 
